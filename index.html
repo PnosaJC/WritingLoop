@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IELTS Writing Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-shape bg-shape-left" aria-hidden="true"></div>
+  <div class="bg-shape bg-shape-right" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <header class="hero">
+      <p class="hero-kicker">Writing Loop</p>
+      <h1>IELTS Writing Tracker</h1>
+      <p class="hero-subtitle">Track prompts, mark progress, and review model answers one-by-one.</p>
+
+      <section class="stats" aria-label="Progress summary">
+        <div class="stat-card">
+          <p class="stat-label">Total Questions</p>
+          <p class="stat-value" id="totalQuestions">0</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Completed</p>
+          <p class="stat-value" id="completedQuestions">0</p>
+        </div>
+        <div class="stat-card stat-card-progress">
+          <p class="stat-label">Progress</p>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarTrack">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <p class="stat-value" id="progressPercent">0%</p>
+        </div>
+      </section>
+    </header>
+
+    <section class="toolbar" aria-label="Filters">
+      <label class="search-wrap" for="questionSearch">
+        <span>Search questions</span>
+        <input id="questionSearch" type="search" placeholder="Type keywords like 'technology' or 'vegetarian'">
+      </label>
+
+      <label class="checkbox-wrap" for="completedOnly">
+        <input id="completedOnly" type="checkbox">
+        <span>Show completed only</span>
+      </label>
+    </section>
+
+    <section id="questionList" class="question-list" aria-live="polite"></section>
+    <p id="statusMessage" class="status-message" hidden></p>
+  </main>
+
+  <noscript>
+    <p class="noscript">This page needs JavaScript enabled to load your question data.</p>
+  </noscript>
+
+  <script src="script.js"></script>
+</body>
+</html>
